@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Manojuuu ❤️</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+ background:#080508;color:white;
+ font-family:Arial,sans-serif;
+ overflow-x:hidden;text-align:center;
+}
+section{
+ min-height:100vh;padding:80px 20px;
+ display:flex;align-items:center;
+ justify-content:center;flex-direction:column;
+}
+h1{font-size:clamp(45px,10vw,75px);color:#ff4d91}
+h2{font-size:35px;color:#ff72a9;margin-bottom:20px}
+p{line-height:1.8;color:#f1cbd9}
+button{
+ background:linear-gradient(45deg,#ff1744,#ff65a1);
+ color:white;border:0;padding:14px 25px;
+ border-radius:30px;margin:15px;cursor:pointer;
+ font-size:15px;box-shadow:0 0 15px #ff4d91;
+}
+button:hover{transform:scale(1.08)}
+.heart{
+ position:fixed;bottom:-30px;pointer-events:none;
+ animation:float 6s linear forwards;z-index:1;
+}
+@keyframes float{
+ to{transform:translateY(-110vh) rotate(360deg);opacity:0}
+}
+.glow{text-shadow:0 0 20px #ff1744,0 0 40px #ff4d91}
+.card{
+ background:#1c101a;border:1px solid #ff4d91;
+ padding:25px;border-radius:20px;
+ max-width:650px;width:100%;margin:20px auto;
+}
+.hidden{display:none}
+.gallery{
+ display:grid;grid-template-columns:repeat(2,1fr);
+ gap:12px;max-width:650px;margin:25px auto;
+}
+.gallery img{
+ width:100%;height:200px;object-fit:cover;
+ border-radius:15px;border:2px solid #ff4d91;
+}
+.timeline{text-align:left;max-width:500px}
+.timeline p{margin-bottom:20px}
+.letter{white-space:pre-line;text-align:left}
+.cake{font-size:110px;animation:bounce 1.5s infinite}
+@keyframes bounce{50%{transform:translateY(-15px)}}
+footer{padding:30px;color:#ff72a9}
+@media(max-width:500px){
+ .gallery img{height:140px}
+}
+</style>
+</head>
+
+<body>
+
+<section>
+ <h1 class="glow">Hey Manojuuu! ❤️</h1>
+ <p>Someone has a very special surprise for you! 😂</p>
+ <button onclick="openGift()">OPEN YOUR GIFT 🎁</button>
+ <h2 id="welcome" class="hidden">SURPRISEEEEE! 🥳❤️</h2>
+</section>
+
+<section>
+ <h1 class="glow">HAPPY BIRTHDAY!</h1>
+ <h2>My Manojuuu 💗</h2>
+ <div class="card">
+  My favourite person ❤️<br>
+  My favourite headache 😂<br>
+  My forever choco lava 🥰
+ </div>
+ <p>Another year older, another year of tolerating me!</p>
+</section>
+
+<section>
+ <h2>7 YEARS OF US ❤️</h2>
+ <p>From boyfriend-girlfriend to kaboye Srivaru and Srimathi!</p>
+ <div class="card timeline">
+  <p>💗 <b>Year 1</b> – The beginning of our beautiful story.</p>
+  <p>💕 <b>Year 2</b> – More love and butterflies.</p>
+  <p>🥰 <b>Year 3</b> – dreaming about our forever.</p>
+  <p>❤️ <b>Year 4</b> – Growing together.</p>
+  <p>💞 <b>Year 5</b> – Making unforgettable memories.</p>
+  <p>💍 <b>Year 6</b> – understanding each other and loving more.</p>
+  <p>✨ <b>Year 7</b> – And its officiallll!</p>
+ </div>
+ <h2>7 years down, forever to go! ❤️</h2>
+</section>
+
+<section>
+ <h2>OUR MEMORIES 📸</h2>
+ <p>Every picture has a story, and every story has us.</p>
+ <div class="gallery" id="gallery">
+  <img src="1.jpg" alt="our very first pic ">
+  <img src="2.jpg" alt="met u after an year ">
+  <img src="3.jpg" alt="picking up from the station">
+  <img src="4.jpg" alt="surprise bday ">
+  <img src="5.jpg" alt="so many strories behind  one pic together infront of the  fam">
+  <img src="6.jpg" alt="our first  full moon on the beach  and u ">
+  <img src="7.jpg" alt="picture after its official">
+ </div>
+ <p>Add more photos below!</p>
+ <input type="file" id="upload" accept="image/*" multiple>
+</section>
+
+<section>
+ <h2>A LETTER FOR YOU 💌</h2>
+ <div class="card">
+  <p class="letter" id="letter">
+  Click below to read something special ❤️
+  </p>
+ </div>
+ <button onclick="showLetter()">OPEN MY LOVE LETTER 💌</button>
+</section>
+
+<section>
+ <h2>WHY I LOVE YOU 😂</h2>
+ <div class="card">
+  <h3 id="reason"></h3>
+ </div>
+ <button onclick="nextReason()">ANOTHER REASON 🤣</button>
+</section>
+
+<section>
+ <h2>MAKE A WISH! 🎂</h2>
+ <div class="cake">🎂</div>
+ <p>Close your eyes and make a wish, birthday boy!</p>
+ <button onclick="blow()">BLOW THE CANDLES 💨</button>
+ <h1 id="final" class="hidden glow">
+ HAPPY BIRTHDAY MANOJU! ❤️
+ </h1>
+ <p id="wish"></p>
+ <button onclick="celebrate()">CELEBRATE AGAIN 🎉</button>
+</section>
+
+<footer>
+ Made with unlimited love ❤️<br>
+ Your favourite girl, forever!
+</footer>
+
+<script>
+function openGift(){
+ document.getElementById("welcome").classList.remove("hidden");
+ celebrate();
+}
+
+const message = `My dearest Manojuuu ❤️
+
+Happiest birthday to my favourite human!
+
+Can you believe it's almost 7 years of us?
+From boyfriend-girlfriend to kaboye Srivaru and kaboye Srimathi. 🥹
+
+We have come a really long way.
+So many memories, silly fights, endless conversations,
+laughter and beautiful moments.
+
+You are my favourite person to annoy,
+my favourite person to laugh with,
+and my forever partner in crime.
+
+I wish you endless happiness, success and good health.
+May all your dreams come true.
+
+And remember, you are stuck with me.
+NO REFUNDS. NO EXCHANGES. Lifetime subscription! 😂
+
+Love you more than chocolate lava cake
+and more than words can ever explain.
+
+Happy Birthday, my Manojuuu!
+
+Forever yours,
+Your future Srimathi ❤️`;
+
+let opened=false;
+
+function showLetter(){
+ if(opened)return;
+ opened=true;
+ let i=0;
+ const el=document.getElementById("letter");
+ el.textContent="";
+ function type(){
+  if(i<message.length){
+   el.textContent+=message[i++];
+   setTimeout(type,30);
+  }
+ }
+ type();
+}
+
+const reasons=[
+ "Because your smile is my favourite notification ❤️",
+ "Because you are cute even when you're annoying 😂",
+ "Because you make me laugh even when I'm angry.",
+ "Because you survived 7 years with me. Respect! 🏆",
+ "Because you are my favourite human.",
+ "Because I love your silly side.",
+ "Because I have booked you for the next 70 years! 🤣"
+];
+
+let index=0;
+function nextReason(){
+ document.getElementById("reason").textContent=reasons[index];
+ index=(index+1)%reasons.length;
+}
+
+document.getElementById("upload").addEventListener("change",function(e){
+ const gallery=document.getElementById("gallery");
+ Array.from(e.target.files).forEach(file=>{
+  const img=document.createElement("img");
+  img.src=URL.createObjectURL(file);
+  img.alt="Our memory";
+  gallery.appendChild(img);
+ });
+});
+
+function blow(){
+ document.getElementById("final").classList.remove("hidden");
+ document.getElementById("wish").textContent=
+ "May all your dreams come true! ❤️🥹";
+ celebrate();
+}
+
+function celebrate(){
+ for(let i=0;i<35;i++){
+  setTimeout(createHeart,i*80);
+ }
+}
+
+function createHeart(){
+ const h=document.createElement("div");
+ h.className="heart";
+ h.textContent=["❤️","💕","💗","💖"][Math.floor(Math.random()*4)];
+ h.style.left=Math.random()*100+"vw";
+ h.style.fontSize=(15+Math.random()*25)+"px";
+ h.style.animationDuration=(4+Math.random()*4)+"s";
+ document.body.appendChild(h);
+ setTimeout(()=>h.remove(),8000);
+}
+
+setInterval(createHeart,500);
+</script>
+
+</body>
+</html>
